@@ -1,0 +1,9 @@
+[
+  { "produto": "Barra de porta ajustável", "loja": "Loja Azul", "preco": 89.9, "frete": 25, "prazoDias": 5 },
+  { "produto": "Barra de porta ajustável", "loja": "Mercado Sol", "preco": 99.9, "frete": 0, "prazoDias": 9 },
+  { "produto": "Barra de porta ajustável", "loja": "Casa Boa", "preco": 94.5, "frete": 12.5, "prazoDias": 3 },
+  { "produto": "Fone de ouvido Bluetooth", "loja": "Loja Azul", "preco": 129.9, "frete": 0, "prazoDias": 4 },
+  { "produto": "Fone de ouvido Bluetooth", "loja": "Mercado Sol", "preco": 109.9, "frete": 18, "prazoDias": 7 },
+  { "produto": "Garrafa térmica 1 litro", "loja": "Casa Boa", "preco": 59.9, "frete": 15, "prazoDias": 6 },
+  { "produto": "Garrafa térmica 1 litro", "loja": "Loja Azul", "preco": 64.9, "frete": 8, "prazoDias": 2 }
+]

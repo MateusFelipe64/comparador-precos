@@ -1,0 +1,21 @@
+{
+  "name": "comparador-precos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Compara o preço do mesmo produto em lojas fictícias",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "tsx src/cli.ts",
+    "validar": "tsx src/validar-dados.ts",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.18",
+    "typescript": "~5.9",
+    "vitest": "^5.1.2"
+  }
+}
