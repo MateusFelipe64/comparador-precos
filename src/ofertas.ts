@@ -12,7 +12,23 @@ export function carregarOfertas(caminho = "dados/ofertas.json"): Oferta[] {
   return JSON.parse(readFileSync(caminho, "utf-8")) as Oferta[];
 }
 
+export function precoFinal(oferta: Oferta): number {
+  return oferta.preco + oferta.frete;
+}
+
+// "Térmica" vira "termica": separa o acento da letra e apaga o acento.
+function simplificar(texto: string): string {
+  return texto
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase();
+}
+
 export function buscarOfertas(ofertas: Oferta[], termo: string): Oferta[] {
-  const procurado = termo.toLowerCase();
-  return ofertas.filter((oferta) => oferta.produto.toLowerCase().includes(procurado));
+  const procurado = simplificar(termo.trim());
+  if (procurado === "") return [];
+
+  return ofertas
+    .filter((oferta) => simplificar(oferta.produto).includes(procurado))
+    .sort((a, b) => precoFinal(a) - precoFinal(b));
 }

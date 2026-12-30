@@ -17,3 +17,7 @@ test("oferta com todos os campos errados aponta cada problema", () => {
     "prazoDias deve ser um número inteiro a partir de 1",
   ]);
 });
+
+test("prazo de 1 dia é aceito", () => {
+  expect(problemasDaOferta({ ...ofertaCerta, prazoDias: 1 })).toEqual([]);
+});
