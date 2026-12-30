@@ -10,12 +10,20 @@
   "scripts": {
     "start": "tsx src/cli.ts",
     "validar": "tsx src/validar-dados.ts",
-    "test": "vitest run"
+    "test": "vitest run --coverage",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "verify": "npm run lint && npm run typecheck && npm run build && npm test"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
     "tsx": "^4.23.18",
     "typescript": "~5.9",
+    "typescript-eslint": "^8.79.0",
     "vitest": "^5.1.2"
   }
 }

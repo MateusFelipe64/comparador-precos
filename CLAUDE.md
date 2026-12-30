@@ -14,3 +14,4 @@ As lojas e os preços são fictícios e ficam em `dados/ofertas.json`. Não faze
 - `npm start -- "barra de porta"`: faz uma busca
 - `npm test`: roda os testes
 - `npm run validar`: confere os dados de `dados/ofertas.json`
+- `npm run verify`: roda lint, type check, build e testes com cobertura. Rode antes de cada push
