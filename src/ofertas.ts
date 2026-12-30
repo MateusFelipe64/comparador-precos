@@ -25,7 +25,9 @@ function simplificar(texto: string): string {
 }
 
 export function buscarOfertas(ofertas: Oferta[], termo: string): Oferta[] {
-  const procurado = simplificar(termo);
+  const procurado = simplificar(termo.trim());
+  if (procurado === "") return [];
+
   return ofertas
     .filter((oferta) => simplificar(oferta.produto).includes(procurado))
     .sort((a, b) => precoFinal(a) - precoFinal(b));
