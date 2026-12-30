@@ -16,13 +16,20 @@ server.registerTool(
       "Busca um produto no comparador e devolve as ofertas, da mais barata para a mais cara, já com o frete. " +
       "Use quando a pessoa perguntar onde comprar um produto ou quanto ele custa. As lojas são fictícias.",
     inputSchema: z.object({
-      termo: z.string().describe("Nome do produto ou parte dele. Ex.: barra de porta"),
+      termo: z
+        .string()
+        .trim()
+        .min(1)
+        .max(60)
+        .regex(/^[\p{L}\p{N} -]+$/u, "use só letras, números, espaço e hífen")
+        .describe("Nome do produto ou parte dele. Ex.: barra de porta"),
     }),
   },
   async ({ termo }) => {
     const ofertas = buscarOfertas(carregarOfertas(ARQUIVO), termo);
     if (ofertas.length === 0) {
-      return { content: [{ type: "text", text: `Nenhuma oferta encontrada para "${termo}".` }] };
+      // Texto fixo: repetir o termo devolveria ao agente uma ordem escondida nele.
+      return { content: [{ type: "text", text: "Nenhuma oferta encontrada." }] };
     }
     const linhas = ofertas.map(
       (o) => `${o.produto} | ${o.loja} | R$ ${precoFinal(o).toFixed(2)} com frete | ${o.prazoDias} dias`,
