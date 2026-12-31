@@ -1,19 +1,21 @@
-import { parseArgs } from "node:util";
 import { mensagemDeEconomia } from "./economia.js";
+import { lerEntrada, mensagemSemOferta } from "./entrada.js";
 import { buscarOfertas, carregarOfertas, filtrarPorPrazo } from "./ofertas.js";
 
-const { values, positionals } = parseArgs({
-  allowPositionals: true,
-  options: { ate: { type: "string" } },
-});
+const entrada = lerEntrada(process.argv.slice(2));
 
-const termo = positionals.join(" ");
-const ofertas = buscarOfertas(carregarOfertas(), termo);
-const encontradas = values.ate === undefined ? ofertas : filtrarPorPrazo(ofertas, Number(values.ate));
-
-if (encontradas.length === 0) {
-  console.log(`Nenhuma oferta encontrada para "${termo}".`);
+if ("erro" in entrada) {
+  console.error(entrada.erro);
+  process.exitCode = 1;
 } else {
-  console.table(encontradas);
-  console.log(mensagemDeEconomia(encontradas));
+  const { termo, prazoMaximo } = entrada;
+  const ofertas = buscarOfertas(carregarOfertas(), termo);
+  const encontradas = prazoMaximo === undefined ? ofertas : filtrarPorPrazo(ofertas, prazoMaximo);
+
+  if (encontradas.length === 0) {
+    console.log(mensagemSemOferta(termo, ofertas, prazoMaximo));
+  } else {
+    console.table(encontradas);
+    console.log(mensagemDeEconomia(encontradas));
+  }
 }
