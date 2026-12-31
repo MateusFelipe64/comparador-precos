@@ -13,3 +13,12 @@ A3,"src/cli.ts:12: nenhum teste confere se o programa usa mesmo o filtro (só os
 A4,"src/cli.ts:5-8: --ate sem número ou --até 5 mostra erro técnico em inglês (só os dois agentes). Motivo da decisão: uma pessoa comum não entenderia o erro técnico em inglês. O programa deveria explicar que é preciso informar um número depois de --ate.",multiplos,leitura,bloqueia,,2026-12-31T14:24
 A5,"src/cli.ts:15: ""fone"" --ate 2 diz que não há fone, sem citar o prazo (só os dois agentes). Motivo da decisão: a mensagem pode fazer a pessoa desistir de um produto que existe. O programa deveria diferenciar ""não há ofertas"" de ""não há ofertas nesse prazo"".",multiplos,dominio,bloqueia,,2026-12-31T14:24
 A6,"README.md:11-15: o README não explica a opção --ate",revisor-sinais-ia,outro,nice-to-have,"explicar no README ajuda quem está começando, mas não impede o uso",2026-12-31T14:24
+# Prova da ordem. Saída de git log --oneline (o mais novo em cima): a revisão humana (18d6c0a) vem antes da dos agentes (f243beb e aaf478d).
+# 420bcc2 fix: green — avisa quando o prazo é inválido ou nenhuma oferta chega a tempo
+# 66f449a test: red — prazo inválido e prazo sem oferta têm aviso claro (falha, esperado)
+# d9cab22 docs: compara os achados da revisão humana e dos agentes
+# aaf478d docs: cola as saídas dos agentes que faltaram no registro
+# f243beb docs: registra a revisão dos agentes do PR do filtro de prazo
+# 18d6c0a docs: registra a revisão humana do PR do filtro de prazo
+# a4838c8 feat: filtra a busca por prazo máximo com --ate
+# 84e9222 feat: cadastra o fone de ouvido da Casa Boa
