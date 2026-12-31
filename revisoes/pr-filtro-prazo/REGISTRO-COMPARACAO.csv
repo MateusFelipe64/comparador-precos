@@ -1,0 +1,15 @@
+# Uma linha por achado (de qualquer origem). Preencha DEPOIS dos dois registros
+# acima já estarem commitados. achado_id é livre (A1, A2...).
+# quem_achou: humano | revisor-sinais-ia | revisor-seguranca-ia | multiplos
+# categoria: lint | teste | leitura | dominio | seguranca | escopo | outro
+# prioridade_final: bloqueia | nao-bloqueia | nice-to-have
+# Prioridades decididas por Mateus. Falou as respostas e usou IA só para organizar o texto.
+# timestamp: A1 e A2 = commit da revisão humana. A3 a A6 = entrega do primeiro agente que apontou.
+# Os agentes receberam o texto de A1 e A2 antes de começar: a coincidência não é confirmação independente.
+achado_id,descricao,quem_achou,categoria,prioridade_final,justificativa_se_nao_bloqueia,timestamp
+A1,"src/cli.ts:12: --ate cinco responde que não há oferta, em vez de avisar que o prazo é inválido (humano e os dois agentes)",multiplos,leitura,bloqueia,,2026-12-31T14:23
+A2,"tests/filtro-prazo.test.ts: falta teste automático para prazo inválido (humano e os dois agentes)",multiplos,teste,bloqueia,,2026-12-31T14:23
+A3,"src/cli.ts:12: nenhum teste confere se o programa usa mesmo o filtro (só os dois agentes). Motivo da decisão: os testes verificam a função isolada, mas não garantem que o programa use o filtro. Uma alteração poderia quebrar isso sem os testes perceberem.",multiplos,teste,bloqueia,,2026-12-31T14:24
+A4,"src/cli.ts:5-8: --ate sem número ou --até 5 mostra erro técnico em inglês (só os dois agentes). Motivo da decisão: uma pessoa comum não entenderia o erro técnico em inglês. O programa deveria explicar que é preciso informar um número depois de --ate.",multiplos,leitura,bloqueia,,2026-12-31T14:24
+A5,"src/cli.ts:15: ""fone"" --ate 2 diz que não há fone, sem citar o prazo (só os dois agentes). Motivo da decisão: a mensagem pode fazer a pessoa desistir de um produto que existe. O programa deveria diferenciar ""não há ofertas"" de ""não há ofertas nesse prazo"".",multiplos,dominio,bloqueia,,2026-12-31T14:24
+A6,"README.md:11-15: o README não explica a opção --ate",revisor-sinais-ia,outro,nice-to-have,"explicar no README ajuda quem está começando, mas não impede o uso",2026-12-31T14:24
