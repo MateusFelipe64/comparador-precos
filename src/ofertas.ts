@@ -32,3 +32,7 @@ export function buscarOfertas(ofertas: Oferta[], termo: string): Oferta[] {
     .filter((oferta) => simplificar(oferta.produto).includes(procurado))
     .sort((a, b) => precoFinal(a) - precoFinal(b));
 }
+
+export function filtrarPorPrazo(ofertas: Oferta[], prazoMaximo: number): Oferta[] {
+  return ofertas.filter((oferta) => oferta.prazoDias <= prazoMaximo);
+}

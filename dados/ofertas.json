@@ -5,5 +5,6 @@
   { "produto": "Fone de ouvido Bluetooth", "loja": "Loja Azul", "preco": 129.9, "frete": 0, "prazoDias": 4 },
   { "produto": "Fone de ouvido Bluetooth", "loja": "Mercado Sol", "preco": 109.9, "frete": 18, "prazoDias": 7 },
   { "produto": "Garrafa térmica 1 litro", "loja": "Casa Boa", "preco": 59.9, "frete": 15, "prazoDias": 6 },
-  { "produto": "Garrafa térmica 1 litro", "loja": "Loja Azul", "preco": 64.9, "frete": 8, "prazoDias": 2 }
+  { "produto": "Garrafa térmica 1 litro", "loja": "Loja Azul", "preco": 64.9, "frete": 8, "prazoDias": 2 },
+  { "produto": "Fone de ouvido Bluetooth", "loja": "Casa Boa", "preco": 119.9, "frete": 10, "prazoDias": 5 }
 ]
